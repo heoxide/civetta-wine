@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Background scale ────────────────────────────── */
+  --color-cream:        #FAF7F2;   /* soft off-white — main background     */
+  --color-cream-mid:    #F0E9DC;   /* alternate section background         */
+  --color-cream-dark:   #E2D5C3;   /* borders / dividers                   */
+
+  /* ── Primary — muted wine red ────────────────────── */
+  --color-wine:         #7B2D2D;
+  --color-wine-dark:    #5F2121;
+  --color-wine-light:   #A85050;
+
+  /* ── Secondary — soft peach / warm orange ─────────── */
+  --color-peach:        #F4A261;
+  --color-peach-light:  #FCCBA0;
+  --color-peach-dark:   #D4834A;
+
+  /* ── Accent — deep plum / berry ─────────────────── */
+  --color-plum:         #5A1E3D;
+  --color-plum-mid:     #7A2D55;
+  --color-plum-light:   #9A3D6E;
+
+  /* ── Text ─────────────────────────────────────────── */
+  --color-ink:          #2B2B2B;   /* primary body text                    */
+  --color-ink-muted:    #666666;   /* secondary / caption text             */
+}
+
+/* ── Global base ─────────────────────────────────────── */
+@layer base {
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+
+/* ── Shared button shapes ────────────────────────────── */
+@layer components {
+  /* Primary filled button — wine red */
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 rounded-md bg-wine text-cream
+           text-xs tracking-[0.3em] uppercase px-8 py-3.5
+           hover:bg-wine-dark transition-colors duration-200;
+  }
+
+  /* Ghost / outline button */
+  .btn-ghost {
+    @apply inline-flex items-center gap-2.5 rounded-md border
+           text-xs tracking-[0.3em] uppercase px-8 py-3.5
+           transition-all duration-200;
+  }
+}
